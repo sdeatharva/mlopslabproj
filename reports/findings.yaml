@@ -31,9 +31,9 @@ data_issues:
     true_levels: 3
 tracking:
   experiment_name: fishing_boat_catch_indore
-  best_run_id: 5e20ae1512f249e0bc93413e7a4b7622
+  best_run_id: c35bcdd017b54036bf06c05c914cfd3e
   registered_model_name: mp056-fishing-catch-model
-  champion_version: 6
+  champion_version: 1
 monitoring:
   psi:
     trip_hours: null
