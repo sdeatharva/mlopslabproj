@@ -19,7 +19,7 @@
 An end-to-end MLOps pipeline predicting the catch (`catch_kg`) of fishing trips returning to Indore harbours. Accurately predicting the catch allows the cooperative to schedule the right amount of ice and transport trucks before boats dock, minimizing fish spoilage and transport costs.
 
 ## Pipeline Stages
-- [ ] **Stage 1: Version Control & Data Quality Audit**
+- [x] **Stage 1: Version Control & Data Quality Audit**
   - Initialize DVC and track `train.csv` and `later.csv`.
   - Audit `train.csv` for the seven data quality issues; document answers in `reports/findings.yaml`.
 - [ ] **Stage 2: Cleaning, Experiment Tracking & Model Registry**
