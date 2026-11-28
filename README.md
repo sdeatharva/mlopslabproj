@@ -1,4 +1,4 @@
-﻿# MP056 - Fishing Boat Catch Prediction (Indore)
+# MP056 - Fishing Boat Catch Prediction (Indore)
 
 ## Project Information
 - **Group ID:** G176
@@ -19,15 +19,15 @@
 An end-to-end MLOps pipeline predicting the catch (`catch_kg`) of fishing trips returning to Indore harbours. Accurately predicting the catch allows the cooperative to schedule the right amount of ice and transport trucks before boats dock, minimizing fish spoilage and transport costs.
 
 ## Pipeline Stages
-- [ ] **Stage 1: Version Control & Data Quality Audit**
+- [x] **Stage 1: Version Control & Data Quality Audit**
   - Initialize DVC and track `train.csv` and `later.csv`.
   - Audit `train.csv` for the seven data quality issues; document answers in `reports/findings.yaml`.
-- [ ] **Stage 2: Cleaning, Experiment Tracking & Model Registry**
+- [x] **Stage 2: Cleaning, Experiment Tracking & Model Registry**
   - Implement data cleaning pipeline in `src/catchpred/`.
   - Train regression models with MLflow tracking (`sqlite:///mlflow.db`) and log `data_sha256` and MAE.
   - Register v1 model in the MLflow registry with the `@champion` alias.
   - Write unit and data validation tests under `tests/`.
-- [ ] **Stage 3: Service Deployment, Containerization & CI/CD**
+- [x] **Stage 3: Service Deployment, Containerization & CI/CD**
   - Build FastAPI prediction service (`POST /predict`, `GET /health`) with client validation rules.
   - Add structured JSON stdout logging.
   - Containerize using Docker (`mp056-api:1.0`) and create Kubernetes manifests (`k8s/deployment.yaml`, `k8s/service.yaml`).

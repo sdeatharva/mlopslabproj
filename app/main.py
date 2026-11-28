@@ -16,7 +16,7 @@ from contextlib import asynccontextmanager
 
 import joblib
 import pandas as pd
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, status
 from pydantic import BaseModel, Field
 
 from app.logging_conf import setup_logger
@@ -119,14 +119,7 @@ def health_check() -> Dict[str, str]:
 @app.post("/predict", response_model=CatchPredictionResponse)
 def predict_catch(request: CatchPredictionRequest) -> CatchPredictionResponse:
     """Predicts catch_kg based on fishing trip parameters."""
-    global model
-    if model is None:
-        model = load_model()
-    if model is None:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Model is not loaded."
-        )
+    active_model = load_model()
 
     start_time = time.perf_counter()
 
@@ -143,7 +136,7 @@ def predict_catch(request: CatchPredictionRequest) -> CatchPredictionResponse:
     }])
 
     # Run inference through champion pipeline
-    predicted_val = float(model.predict(input_df)[0])
+    predicted_val = float(active_model.predict(input_df)[0])
     latency_ms = round((time.perf_counter() - start_time) * 1000, 2)
 
     # JSON structured logging to stdout (no personal data)
