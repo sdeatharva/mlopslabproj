@@ -1,4 +1,4 @@
-# MP056 - Fishing Boat Catch Prediction (Indore)
+﻿# MP056 - Fishing Boat Catch Prediction (Indore)
 
 ## Project Information
 - **Group ID:** G176
@@ -32,7 +32,7 @@ An end-to-end MLOps pipeline predicting the catch (`catch_kg`) of fishing trips 
   - Add structured JSON stdout logging.
   - Containerize using Docker (`mp056-api:1.0`) and create Kubernetes manifests (`k8s/deployment.yaml`, `k8s/service.yaml`).
   - Configure GitHub Actions CI workflow (`.github/workflows/ci.yml`) running pytest on every push.
-- [ ] **Stage 4: Monitoring, Retraining & Final Holdout Predictions**
+- [x] **Stage 4: Monitoring, Retraining & Final Holdout Predictions**
   - Calculate Population Stability Index (PSI) drift between `train.csv` and `later.csv`.
   - Evaluate per-harbour MAE degradation.
   - Retrain model v2, evaluate against promotion rules, and update `@champion`.
