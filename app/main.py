@@ -27,22 +27,34 @@ logger = setup_logger("mp056-api")
 model = None
 
 
+def load_model():
+    """Loads the champion model from disk if not already loaded."""
+    global model
+    if model is None:
+        base_dir = Path(__file__).resolve().parent.parent
+        model_path = base_dir / "models" / "model.joblib"
+
+        if not model_path.exists():
+            logger.error(f"Model file not found at {model_path}")
+            raise RuntimeError(f"Champion model not found at {model_path}")
+
+        model = joblib.load(model_path)
+        logger.info("Champion model loaded successfully from models/model.joblib")
+    return model
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Loads the registered champion model on startup."""
-    global model
-    # Resolve model path relative to app/ directory (works in Docker, local, and tests)
-    base_dir = Path(__file__).resolve().parent.parent
-    model_path = base_dir / "models" / "model.joblib"
-
-    if not model_path.exists():
-        logger.error(f"Model file not found at {model_path}")
-        raise RuntimeError(f"Champion model not found at {model_path}")
-
-    model = joblib.load(model_path)
-    logger.info("Champion model loaded successfully from models/model.joblib")
+    load_model()
     yield
-    model = None
+
+
+# Eagerly load model on import so it's always ready for TestClient and API calls
+try:
+    load_model()
+except Exception as exc:
+    logger.warning(f"Initial model loading deferred: {exc}")
 
 
 app = FastAPI(
@@ -108,6 +120,8 @@ def health_check() -> Dict[str, str]:
 def predict_catch(request: CatchPredictionRequest) -> CatchPredictionResponse:
     """Predicts catch_kg based on fishing trip parameters."""
     global model
+    if model is None:
+        model = load_model()
     if model is None:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
