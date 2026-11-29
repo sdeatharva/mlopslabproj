@@ -32,22 +32,23 @@ def run_stage4():
     features = numeric_cols + data_cfg["categorical_features"]
     target = data_cfg["target"]
 
+    # Safety guard: this script must run exactly once, on a registry that holds only v1
+    mlflow.set_tracking_uri(mlflow_cfg["tracking_uri"])
+    existing_versions = MlflowClient().search_model_versions(f"name='{mlflow_cfg['model_name']}'")
+    if len(existing_versions) != 1:
+        raise SystemExit(
+            f"Registry has {len(existing_versions)} versions, expected exactly 1. "
+            "Restore mlflow.db, models/model.joblib and reports/findings.yaml from commit 8658a00 first."
+        )
+
     # 2. Clean train and later datasets
     raw_train = pd.read_csv(data_cfg["raw_train_path"])
     raw_later = pd.read_csv(data_cfg["raw_later_path"])
     clean_train = clean_dataset(raw_train, params=params)
     clean_later = clean_dataset(raw_later, params=params)
 
-    # 3. Fit v1 model on clean train.csv only (PROBLEM.md Section 7)
-    from sklearn.linear_model import Ridge
-    from src.catchpred.pipeline import build_model_pipeline
-    
-    v1_model = build_model_pipeline(
-        Ridge(alpha=10.0),
-        numeric_cols,
-        data_cfg["categorical_features"]
-    )
-    v1_model.fit(clean_train[features], clean_train[target])
+    # 3. Load the REGISTERED v1 (the current champion file, before retraining)
+    v1_model = joblib.load("models/model.joblib")
 
     # 4. Run Part A Monitoring
     psi_scores, most_drifted, mae_groups, worst_group = run_monitoring_audit(

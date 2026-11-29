@@ -33,7 +33,7 @@ tracking:
   experiment_name: fishing_boat_catch_indore
   best_run_id: c35bcdd017b54036bf06c05c914cfd3e
   registered_model_name: mp056-fishing-catch-model
-  champion_version: 5
+  champion_version: 2
 monitoring:
   psi:
     trip_hours: 0.0288
@@ -44,10 +44,10 @@ monitoring:
     net_length_m: 3.51513
   most_drifted_feature: net_length_m
   mae_by_group:
-    North Jetty: 285.0461
-    South Jetty: 53.2105
-    Lagoon: 34.3706
+    North Jetty: 286.0094
+    South Jetty: 52.3013
+    Lagoon: 34.6896
   worst_served_group: North Jetty
-  mae_v1_on_check: 150.2958
+  mae_v1_on_check: 150.7172
   mae_v2_on_check: 93.2806
   decision: promote
